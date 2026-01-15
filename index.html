@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IELTS Part 2 Advanced Simulator - Professional Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #1a237e;
+  --primary-dark: #0d1554;
+  --secondary: #2979ff;
+  --secondary-light: #5393ff;
+  --accent: #ff4081;
+  --success: #00c853;
+  --warning: #ff9100;
+  --danger: #ff1744;
+  --light: #f5f7ff;
+  --light-gray: #e8eaf6;
+  --medium-gray: #c5cae9;
+  --dark: #0d1b2a;
+  --text-primary: #1a1a2e;
+  --text-secondary: #414866;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --border-radius: 12px;
+  --border-radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7ff 0%, #e8eaf6 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: white;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo i {
+  color: var(--primary);
+  font-size: 28px;
+}
+
+.logo h1 {
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 16px;
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--secondary);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background: var(--secondary);
+  bottom: 0;
+  left: 0;
+  transition: width 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  padding: 70px 40px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.hero-badges {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Main Container */
+.main-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--light-gray);
+}
+
+.card-title {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.card-icon {
+  color: var(--secondary);
+  font-size: 28px;
+}
+
+/* Cue Card */
+.cue-card {
+  background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+  border-left: 6px solid var(--primary);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  margin-bottom: 30px;
+}
+
+.cue-card h3 {
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.cue-card p {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.prompt-points {
+  margin-top: 20px;
+  padding-left: 20px;
+}
+
+.prompt-points li {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+/* Timer */
+.timer-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.timer {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+.timer-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Microphone */
+.mic-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(41, 121, 255, 0.3);
+  transition: all 0.3s;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.mic-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(41, 121, 255, 0.4);
+}
+
+.mic-btn.recording {
+  background: linear-gradient(135deg, var(--danger) 0%, #ff5252 100%);
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 8px 20px rgba(255, 23, 68, 0.3);
+}
+
+.mic-btn.recording:hover {
+  box-shadow: 0 10px 25px rgba(255, 23, 68, 0.4);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.mic-status {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Speech Area */
+.speech-container {
+  margin-bottom: 30px;
+}
+
+.speech-area {
+  width: 100%;
+  min-height: 180px;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--light-gray);
+  font-size: 17px;
+  resize: vertical;
+  line-height: 1.6;
+  transition: border 0.3s;
+}
+
+.speech-area:focus {
+  outline: none;
+  border-color: var(--secondary);
+}
+
+/* Buttons */
+.buttons-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  flex: 1;
+  padding: 18px 24px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #0a0f3d 100%);
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--medium-gray);
+}
+
+.btn-secondary:hover {
+  background: var(--light-gray);
+  transform: translateY(-3px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger) 0%, #d50000 100%);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #d50000 0%, #b71c1c 100%);
+  transform: translateY(-3px);
+}
+
+/* Results */
+.results-container {
+  margin-top: 30px;
+}
+
+.result-card {
+  background: var(--light);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.result-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.band-score {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.band-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .band-breakdown {
+    grid-template-columns: 1fr;
+  }
+}
+
+.band-category {
+  background: white;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.band-category h4 {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.band-score-small {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.band-description {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Model Answer */
+.model-answer-container {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-top: 30px;
+  border-left: 6px solid var(--success);
+}
+
+.model-answer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.model-answer-header i {
+  color: var(--success);
+  font-size: 28px;
+}
+
+.model-answer-header h3 {
+  color: var(--primary-dark);
+  font-size: 22px;
+}
+
+.model-answer-text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.highlight {
+  background-color: rgba(255, 255, 0, 0.3);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--medium-gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.copyright {
+  margin-top: 20px;
+  color: var(--medium-gray);
+  font-size: 14px;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--light-gray);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+  width: 0%;
+  transition: width 1s ease-in-out;
+}
+
+/* Vocabulary Suggestions */
+.vocab-suggestions {
+  background: #fff8e1;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-top: 20px;
+  border-left: 4px solid var(--warning);
+}
+
+.vocab-suggestions h4 {
+  color: var(--primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vocab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vocab-item {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Utility */
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <i class="fas fa-graduation-cap"></i>
+    <h1>IELTS MasterPro</h1>
+  </div>
+  <nav>
+    <a href="#"><i class="fas fa-home"></i> Home</a>
+    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+    <a href="#"><i class="fas fa-book"></i> Practice</a>
+    <a href="#"><i class="fas fa-chart-line"></i> Progress</a>
+    <a href="#"><i class="fas fa-user"></i> Account</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>IELTS Speaking Part 2 Advanced Simulator</h2>
+    <p>Practice with real-time scoring, detailed feedback, and Band 9 model answers. Get prepared for the actual test.</p>
+    <div class="hero-badges">
+      <div class="badge"><i class="fas fa-microphone"></i> Speech Recognition</div>
+      <div class="badge"><i class="fas fa-chart-bar"></i> Detailed Analytics</div>
+      <div class="badge"><i class="fas fa-star"></i> Band 9 Model Answers</div>
+      <div class="badge"><i class="fas fa-clock"></i> Real Timer</div>
+    </div>
+  </div>
+</section>
+
+<div class="main-container">
+  <!-- Left Column: Practice Interface -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Speaking Practice</h2>
+      <i class="fas fa-microphone-alt card-icon"></i>
+    </div>
+    
+    <!-- Cue Card -->
+    <div class="cue-card">
+      <h3><i class="fas fa-comment-alt"></i> Your Cue Card</h3>
+      <p id="cue-text">Describe a memorable journey you had.</p>
+      <ul class="prompt-points">
+        <li>Where you went and when</li>
+        <li>Who you went with</li>
+        <li>What you did during the journey</li>
+        <li>Explain why it was memorable for you</li>
+      </ul>
+    </div>
+    
+    <!-- Timer -->
+    <div class="timer-container">
+      <div class="timer" id="timer">02:00</div>
+      <div class="timer-label">Preparation Time: 1 minute | Speaking Time: 2 minutes</div>
+    </div>
+    
+    <!-- Microphone -->
+    <div class="mic-container">
+      <button class="mic-btn" id="mic-btn">
+        <i class="fas fa-microphone"></i>
+      </button>
+      <div class="mic-status" id="mic-status">Click to start recording</div>
+    </div>
+    
+    <!-- Speech Text Area -->
+    <div class="speech-container">
+      <textarea class="speech-area" id="speech-text" placeholder="Your speech will appear here... Or type your response directly."></textarea>
+    </div>
+    
+    <!-- Buttons -->
+    <div class="buttons-container">
+      <button class="btn btn-primary" id="analyze-btn">
+        <i class="fas fa-chart-bar"></i> Analyze & Get Score
+      </button>
+      <button class="btn btn-secondary" id="next-card-btn">
+        <i class="fas fa-redo"></i> Next Cue Card
+      </button>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="text-center" id="progress-text">0% Complete</div>
+    </div>
+  </div>
+  
+  <!-- Right Column: Results & Feedback -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Results & Feedback</h2>
+      <i class="fas fa-chart-line card-icon"></i>
+    </div>
+    
+    <!-- Results Container (Initially Hidden) -->
+    <div id="results-container" class="hidden">
+      <div class="results-container">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-title">Your IELTS Band Score</div>
+            <div class="band-score" id="band-score">0.0</div>
+          </div>
+          
+          <div class="band-breakdown">
+            <div class="band-category">
+              <h4>Fluency & Coherence</h4>
+              <div class="band-score-small" id="fc-score">0</div>
+              <div class="band-description" id="fc-desc">-</div>
+            </div>
+            <div class="band-category">
+              <h4>Lexical Resource</h4>
+              <div class="band-score-small" id="lr-score">0</div>
+              <div class="band-description" id="lr-desc">-</div>
+            </div>
+            <div class="band-category">
+              <h4>Grammatical Range</h4>
+              <div class="band-score-small" id="gra-score">0</div>
+              <div class="band-description" id="gra-desc">-</div>
+            </div>
+            <div class="band-category">
+              <h4>Pronunciation</h4>
+              <div class="band-score-small" id="pr-score">0</div>
+              <div class="band-description" id="pr-desc">-</div>
+            </div>
+          </div>
+          
+          <!-- Vocabulary Suggestions -->
+          <div class="vocab-suggestions">
+            <h4><i class="fas fa-lightbulb"></i> Advanced Vocabulary Suggestions</h4>
+            <div class="vocab-list" id="vocab-list">
+              <!-- Will be populated by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Model Answer -->
+        <div class="model-answer-container">
+          <div class="model-answer-header">
+            <i class="fas fa-crown"></i>
+            <h3>Band 9 Model Answer</h3>
+          </div>
+          <div class="model-answer-text" id="model-answer">
+            <!-- Will be populated by JS -->
+          </div>
+          <button class="btn btn-secondary" id="listen-model-btn">
+            <i class="fas fa-volume-up"></i> Listen to Model Answer
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Initial State -->
+    <div id="initial-state" class="text-center mt-20">
+      <i class="fas fa-chart-bar" style="font-size: 60px; color: var(--medium-gray); margin-bottom: 20px;"></i>
+      <h3 style="color: var(--text-secondary); margin-bottom: 10px;">Complete Your Speech</h3>
+      <p style="color: var(--text-secondary);">Record or type your 2-minute response, then click "Analyze & Get Score" to receive detailed feedback and a Band 9 model answer.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p style="font-size: 18px; margin-bottom: 20px;">Master the IELTS Speaking Test with Precision</p>
+    <div class="footer-links">
+      <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+      <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+      <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+      <a href="#"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+    <div class="copyright">
+      © 2023 IELTS MasterPro. This is a practice tool and not affiliated with the official IELTS test.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Advanced IELTS Simulator
+document.addEventListener('DOMContentLoaded', function() {
+  // DOM Elements
+  const cueText = document.getElementById('cue-text');
+  const timerElement = document.getElementById('timer');
+  const micBtn = document.getElementById('mic-btn');
+  const micStatus = document.getElementById('mic-status');
+  const speechText = document.getElementById('speech-text');
+  const analyzeBtn = document.getElementById('analyze-btn');
+  const nextCardBtn = document.getElementById('next-card-btn');
+  const progressFill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+  const resultsContainer = document.getElementById('results-container');
+  const initialState = document.getElementById('initial-state');
+  const bandScore = document.getElementById('band-score');
+  const fcScore = document.getElementById('fc-score');
+  const lrScore = document.getElementById('lr-score');
+  const graScore = document.getElementById('gra-score');
+  const prScore = document.getElementById('pr-score');
+  const fcDesc = document.getElementById('fc-desc');
+  const lrDesc = document.getElementById('lr-desc');
+  const graDesc = document.getElementById('gra-desc');
+  const prDesc = document.getElementById('pr-desc');
+  const vocabList = document.getElementById('vocab-list');
+  const modelAnswer = document.getElementById('model-answer');
+  const listenModelBtn = document.getElementById('listen-model-btn');
+  
+  // Advanced Cue Cards Database
+  const cueCards = [
+    {
+      topic: "Describe a memorable journey you had.",
+      prompts: [
+        "Where you went and when",
+        "Who you went with",
+        "What you did during the journey",
+        "Explain why it was memorable for you"
+      ],
+      modelAnswer: "I vividly remember a journey I took to the Scottish Highlands a couple of years ago. It was in the autumn of 2019, and I went with two close friends from university. We decided to embark on a road trip to explore the rugged landscapes and historical sites. During our journey, we drove along winding roads with breathtaking views of mountains and lochs, visited ancient castles like Eilean Donan, and even tried some traditional Scottish cuisine. What made this journey particularly memorable was the sense of freedom and adventure we experienced, combined with the stunning natural beauty that surrounded us. It was a trip that allowed us to disconnect from our daily routines and create lasting memories together."
+    },
+    {
+      topic: "Describe a book that influenced you a lot.",
+      prompts: [
+        "What the book is about",
+        "When you read it",
+        "Why it influenced you",
+        "How it changed your perspective"
+      ],
+      modelAnswer: "One book that profoundly influenced me is 'Sapiens: A Brief History of Humankind' by Yuval Noah Harari. I read it during my final year of university, and it completely reshaped my understanding of human history and society. The book explores how Homo sapiens came to dominate the world, examining key revolutions in cognitive, agricultural, and scientific development. What struck me most was Harari's examination of how shared myths and stories have enabled large-scale human cooperation. This book influenced me because it provided a macro perspective on human civilization, making me appreciate the complex systems that shape our world. It changed my perspective by highlighting the power of collective beliefs in shaping societies and encouraged me to think critically about the narratives we accept as truth."
+    },
+    {
+      topic: "Describe a person who has inspired you.",
+      prompts: [
+        "Who the person is",
+        "How you know this person",
+        "What qualities they have",
+        "Why they inspire you"
+      ],
+      modelAnswer: "The person who has greatly inspired me is my former mathematics professor, Dr. Alistair Reed. I was fortunate to have him as my instructor during my second year at university. What sets Dr. Reed apart is his exceptional ability to make complex concepts accessible, his unwavering patience with students, and his genuine passion for mathematics that is truly contagious. Beyond his teaching excellence, he demonstrated remarkable integrity and always encouraged critical thinking over rote memorization. He inspires me because he embodies the ideal educator—someone who not only imparts knowledge but also nurtures intellectual curiosity. His approach has influenced my own learning philosophy and motivated me to pursue challenges with resilience and an open mind."
+    },
+    {
+      topic: "Describe an important event in your life.",
+      prompts: [
+        "What the event was",
+        "When and where it happened",
+        "Who was involved",
+        "Why it was important to you"
+      ],
+      modelAnswer: "One of the most significant events in my life was when I participated in an international environmental conference during my undergraduate studies. This took place in Copenhagen back in 2021, where I was selected to represent my university. The conference brought together students, researchers, and policymakers from around the world to discuss sustainable development and climate solutions. I was involved in a workshop focused on urban sustainability, collaborating with peers from diverse cultural backgrounds. This event was important because it expanded my global perspective, enhanced my understanding of environmental challenges, and solidified my commitment to pursuing a career in sustainability. It also provided invaluable networking opportunities and boosted my confidence in public speaking and cross-cultural communication."
+    },
+    {
+      topic: "Describe a hobby you enjoy in your free time.",
+      prompts: [
+        "What the hobby is",
+        "How you became interested in it",
+        "How often you do it",
+        "Why you enjoy it"
+      ],
+      modelAnswer: "A hobby I thoroughly enjoy is landscape photography, which I try to practice most weekends when weather permits. I became interested in photography about five years ago when I received a camera as a birthday gift from my parents. Initially, I started with simple snapshots, but gradually developed a passion for capturing natural landscapes during golden hour—the period just after sunrise or before sunset when the lighting is particularly soft and warm. I typically go out shooting at least twice a month, often exploring local parks or coastal areas. What I enjoy most about this hobby is how it combines technical skill with artistic expression while encouraging me to spend time in nature. It has taught me patience, attention to detail, and a deeper appreciation for the beauty in everyday surroundings."
+    }
+  ];
+  
+  // Advanced Vocabulary Database for suggestions
+  const advancedVocab = [
+    { word: "profoundly", meaning: "deeply, intensely" },
+    { word: "consequently", meaning: "as a result" },
+    { word: "nonetheless", meaning: "however, despite that" },
+    { word: "substantially", meaning: "considerably, significantly" },
+    { word: "furthermore", meaning: "in addition" },
+    { word: "conversely", meaning: "in contrast, on the other hand" },
+    { word: "emphasize", meaning: "to give special importance to" },
+    { word: "illustrate", meaning: "to explain with examples" },
+    { word: "demonstrate", meaning: "to show clearly" },
+    { word: "significant", meaning: "important, notable" },
+    { word: "crucial", meaning: "extremely important" },
+    { word: "essential", meaning: "absolutely necessary" },
+    { word: "remarkable", meaning: "extraordinary, worthy of attention" },
+    { word: "conspicuous", meaning: "noticeable, standing out" },
+    { word: "ubiquitous", meaning: "present everywhere" },
+    { word: "dilemma", meaning: "difficult choice between two options" },
+    { word: "paradox", meaning: "seemingly contradictory situation" },
+    { word: "implications", meaning: "consequences, effects" },
+    { word: "perspective", meaning: "point of view, standpoint" },
+    { word: "comprehensive", meaning: "complete, including all aspects" }
+  ];
+  
+  // State variables
+  let currentCueIndex = 0;
+  let isRecording = false;
+  let timerInterval;
+  let secondsLeft = 120; // 2 minutes for speaking
+  let speechRecognition;
+  let currentTranscript = "";
+  
+  // Initialize
+  function init() {
+    // Set up the first cue card
+    updateCueCard(currentCueIndex);
+    
+    // Check for speech recognition support
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      speechRecognition = new SpeechRecognition();
+      speechRecognition.continuous = true;
+      speechRecognition.interimResults = true;
+      speechRecognition.lang = 'en-US';
+      
+      speechRecognition.onresult = function(event) {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+            currentTranscript += transcript + ' ';
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+        
+        // Update textarea with both interim and final results
+        speechText.value = currentTranscript + interimTranscript;
+        
+        // Update progress
+        updateProgress();
+      };
+      
+      speechRecognition.onerror = function(event) {
+        console.error('Speech recognition error', event.error);
+        if (event.error === 'not-allowed') {
+          alert('Microphone access denied. Please allow microphone access to use speech recognition.');
+        }
+      };
+      
+    } else {
+      alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+      micBtn.disabled = true;
+      micBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+      micStatus.textContent = 'Speech recognition not supported';
+    }
+    
+    // Set up event listeners
+    micBtn.addEventListener('click', toggleRecording);
+    analyzeBtn.addEventListener('click', analyzeSpeech);
+    nextCardBtn.addEventListener('click', nextCueCard);
+    listenModelBtn.addEventListener('click', speakModelAnswer);
+    speechText.addEventListener('input', updateProgress);
+    
+    // Initialize timer
+    updateTimerDisplay();
+  }
+  
+  // Update cue card display
+  function updateCueCard(index) {
+    const cueCard = cueCards[index];
+    cueText.textContent = cueCard.topic;
+    
+    // Update prompts in the list
+    const promptPoints = document.querySelector('.prompt-points');
+    promptPoints.innerHTML = '';
+    cueCard.prompts.forEach(prompt => {
+      const li = document.createElement('li');
+      li.textContent = prompt;
+      promptPoints.appendChild(li);
+    });
+    
+    // Reset state
+    resetPractice();
+  }
+  
+  // Toggle recording
+  function toggleRecording() {
+    if (!speechRecognition) return;
+    
+    if (!isRecording) {
+      // Start recording
+      speechRecognition.start();
+      isRecording = true;
+      micBtn.classList.add('recording');
+      micBtn.innerHTML = '<i class="fas fa-stop"></i>';
+      micStatus.textContent = 'Recording... Speak now!';
+      micStatus.style.color = 'var(--danger)';
+      
+      // Start timer
+      startTimer();
+      
+      // Speak the cue card
+      speakText(cueCards[currentCueIndex].topic);
+    } else {
+      // Stop recording
+      speechRecognition.stop();
+      isRecording = false;
+      micBtn.classList.remove('recording');
+      micBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+      micStatus.textContent = 'Recording stopped';
+      micStatus.style.color = 'var(--text-secondary)';
+      
+      // Stop timer
+      clearInterval(timerInterval);
+    }
+  }
+  
+  // Start the timer
+  function startTimer() {
+    clearInterval(timerInterval);
+    secondsLeft = 120;
+    updateTimerDisplay();
+    
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay();
+      
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        if (isRecording) {
+          toggleRecording(); // Stop recording automatically when time's up
+        }
+      }
+    }, 1000);
+  }
+  
+  // Update timer display
+  function updateTimerDisplay() {
+    const minutes = Math.floor(secondsLeft / 60);
+    const seconds = secondsLeft % 60;
+    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Change color when time is running low
+    if (secondsLeft <= 30) {
+      timerElement.style.color = 'var(--danger)';
+    } else if (secondsLeft <= 60) {
+      timerElement.style.color = 'var(--warning)';
+    } else {
+      timerElement.style.color = 'var(--primary)';
+    }
+  }
+  
+  // Update progress bar based on speech length
+  function updateProgress() {
+    const text = speechText.value;
+    const wordCount = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+    
+    // Target for good response: 200-250 words
+    const targetWords = 220;
+    const progressPercent = Math.min(100, (wordCount / targetWords) * 100);
+    
+    progressFill.style.width = `${progressPercent}%`;
+    progressText.textContent = `${wordCount} words (${Math.round(progressPercent)}% of target)`;
+    
+    // Change color based on progress
+    if (wordCount < 150) {
+      progressFill.style.background = 'linear-gradient(90deg, var(--danger) 0%, #ff5252 100%)';
+    } else if (wordCount < 200) {
+      progressFill.style.background = 'linear-gradient(90deg, var(--warning) 0%, #ffb74d 100%)';
+    } else {
+      progressFill.style.background = 'linear-gradient(90deg, var(--success) 0%, #69f0ae 100%)';
+    }
+  }
+  
+  // Next cue card
+  function nextCueCard() {
+    currentCueIndex = (currentCueIndex + 1) % cueCards.length;
+    updateCueCard(currentCueIndex);
+    
+    // Speak the new cue card
+    speakText(`Next topic: ${cueCards[currentCueIndex].topic}`);
+  }
+  
+  // Reset practice state
+  function resetPractice() {
+    // Clear text
+    speechText.value = '';
+    currentTranscript = '';
+    
+    // Reset timer
+    clearInterval(timerInterval);
+    secondsLeft = 120;
+    updateTimerDisplay();
+    
+    // Stop recording if active
+    if (isRecording) {
+      speechRecognition.stop();
+      isRecording = false;
+      micBtn.classList.remove('recording');
+      micBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+      micStatus.textContent = 'Click to start recording';
+      micStatus.style.color = 'var(--text-secondary)';
+    }
+    
+    // Hide results
+    resultsContainer.classList.add('hidden');
+    initialState.classList.remove('hidden');
+    
+    // Reset progress
+    updateProgress();
+  }
+  
+  // Analyze speech and calculate scores
+  function analyzeSpeech() {
+    const text = speechText.value.trim();
+    
+    if (text.length < 50) {
+      alert('Please provide a longer response (at least 50 words) for accurate analysis.');
+      return;
+    }
+    
+    // Stop recording if active
+    if (isRecording) {
+      toggleRecording();
+    }
+    
+    // Calculate scores based on advanced analysis
+    const scores = calculateIELTSScores(text);
+    
+    // Display results
+    displayResults(scores);
+    
+    // Show results container
+    resultsContainer.classList.remove('hidden');
+    initialState.classList.add('hidden');
+    
+    // Populate model answer
+    modelAnswer.innerHTML = formatModelAnswer(cueCards[currentCueIndex].modelAnswer);
+    
+    // Generate vocabulary suggestions
+    generateVocabularySuggestions(text);
+    
+    // Speak initial feedback
+    speakText(`Your estimated IELTS speaking band is ${scores.overall}. Let's review your performance in each category.`);
+  }
+  
+  // Calculate IELTS scores based on text analysis
+  function calculateIELTSScores(text) {
+    const words = text.trim().split(/\s+/);
+    const wordCount = words.length;
+    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+    const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g, '')));
+    
+    // Fluency & Coherence analysis
+    const avgSentenceLength = wordCount / sentences.length;
+    const pauseMarkers = (text.match(/[,;:-]/g) || []).length;
+    const fillerWords = (text.match(/\b(um|uh|like|you know|actually|basically|I mean)\b/gi) || []).length;
+    
+    let fcScore = 7;
+    if (wordCount >= 200 && avgSentenceLength >= 12 && pauseMarkers >= 10 && fillerWords <= 2) fcScore = 9;
+    else if (wordCount >= 180 && avgSentenceLength >= 10 && pauseMarkers >= 7 && fillerWords <= 4) fcScore = 8;
+    else if (wordCount >= 150 && avgSentenceLength >= 8 && fillerWords <= 6) fcScore = 7;
+    else if (wordCount >= 120 && avgSentenceLength >= 6) fcScore = 6;
+    else if (wordCount >= 90) fcScore = 5;
+    else fcScore = 4;
+    
+    // Lexical Resource analysis
+    const uniqueRatio = uniqueWords.size / wordCount;
+    const advancedWordCount = countAdvancedWords(words);
+    
+    let lrScore = 7;
+    if (uniqueRatio >= 0.7 && advancedWordCount >= 15) lrScore = 9;
+    else if (uniqueRatio >= 0.65 && advancedWordCount >= 10) lrScore = 8;
+    else if (uniqueRatio >= 0.6 && advancedWordCount >= 7) lrScore = 7;
+    else if (uniqueRatio >= 0.55 && advancedWordCount >= 4) lrScore = 6;
+    else if (uniqueRatio >= 0.5) lrScore = 5;
+    else lrScore = 4;
+    
+    // Grammatical Range & Accuracy analysis
+    const errorCount = countGrammarErrors(text);
+    const complexStructures = countComplexStructures(text);
+    
+    let graScore = 7;
+    if (errorCount <= 2 && complexStructures >= 8) graScore = 9;
+    else if (errorCount <= 4 && complexStructures >= 6) graScore = 8;
+    else if (errorCount <= 6 && complexStructures >= 4) graScore = 7;
+    else if (errorCount <= 8 && complexStructures >= 2) graScore = 6;
+    else if (errorCount <= 12) graScore = 5;
+    else graScore = 4;
+    
+    // Pronunciation proxy (simulated)
+    const wordLengthAvg = words.reduce((sum, word) => sum + word.length, 0) / wordCount;
+    const syllableCount = estimateSyllables(text);
+    
+    let prScore = 7;
+    if (wordLengthAvg >= 5.5 && syllableCount >= 350) prScore = 9;
+    else if (wordLengthAvg >= 5.0 && syllableCount >= 300) prScore = 8;
+    else if (wordLengthAvg >= 4.5 && syllableCount >= 250) prScore = 7;
+    else if (wordLengthAvg >= 4.0 && syllableCount >= 200) prScore = 6;
+    else if (syllableCount >= 150) prScore = 5;
+    else prScore = 4;
+    
+    // Overall band score (weighted average)
+    const overall = Math.round((fcScore * 0.25 + lrScore * 0.25 + graScore * 0.25 + prScore * 0.25) * 2) / 2;
+    
+    // Descriptions for each category
+    const descriptions = {
+      fc: getFluencyDescription(fcScore),
+      lr: getLexicalDescription(lrScore),
+      gra: getGrammarDescription(graScore),
+      pr: getPronunciationDescription(prScore)
+    };
+    
+    return {
+      overall,
+      fc: fcScore,
+      lr: lrScore,
+      gra: graScore,
+      pr: prScore,
+      descriptions,
+      wordCount,
+      uniqueWords: uniqueWords.size,
+      advancedWords: advancedWordCount,
+      errors: errorCount
+    };
+  }
+  
+  // Helper functions for score calculation
+  function countAdvancedWords(words) {
+    const advancedWords = [
+      'moreover', 'furthermore', 'consequently', 'nonetheless', 'notwithstanding',
+      'significantly', 'substantially', 'considerably', 'remarkably', 'profoundly',
+      'elaborate', 'demonstrate', 'illustrate', 'exemplify', 'emphasize',
+      'perspective', 'comprehensive', 'ubiquitous', 'paradox', 'dilemma'
+    ];
+    
+    return words.filter(word => 
+      advancedWords.includes(word.toLowerCase().replace(/[^a-z]/g, ''))
+    ).length;
+  }
+  
+  function countGrammarErrors(text) {
+    const commonErrors = [
+      /\bI is\b/i, /\bhe are\b/i, /\bshe are\b/i, /\bit are\b/i,
+      /\bwe is\b/i, /\bthey is\b/i, /\bI has\b/i, /\byou has\b/i,
+      /\bdon't has\b/i, /\bdoesn't have\b/i
+    ];
+    
+    let errorCount = 0;
+    commonErrors.forEach(pattern => {
+      const matches = text.match(pattern);
+      if (matches) errorCount += matches.length;
+    });
+    
+    return errorCount;
+  }
+  
+  function countComplexStructures(text) {
+    const complexPatterns = [
+      /(although|even though|despite|in spite of).+?,/gi,
+      /(if|when|unless|provided that).+?,/gi,
+      /(which|who|that).+?(\bis\b|\bwas\b|\bwere\b)/gi,
+      /(not only).+?(but also)/gi,
+      /(so|such).+?that/gi
+    ];
+    
+    let count = 0;
+    complexPatterns.forEach(pattern => {
+      const matches = text.match(pattern);
+      if (matches) count += matches.length;
+    });
+    
+    return count;
+  }
+  
+  function estimateSyllables(text) {
+    // Simple syllable estimation (not accurate but good enough for simulation)
+    const words = text.toLowerCase().split(/\s+/);
+    let syllableCount = 0;
+    
+    words.forEach(word => {
+      // Each vowel or vowel group adds a syllable
+      const vowelMatches = word.match(/[aeiouy]{1,2}/g);
+      if (vowelMatches) {
+        syllableCount += vowelMatches.length;
+      } else {
+        syllableCount += 1; // At least one syllable per word
+      }
+    });
+    
+    return syllableCount;
+  }
+  
+  // Get descriptive feedback for each category
+  function getFluencyDescription(score) {
+    const descriptions = {
+      9: "Speaks fluently with only rare repetition or self-correction. Speech is coherent with fully appropriate cohesive features.",
+      8: "Speaks fluently with only occasional repetition or self-correction. Coherent speech with appropriate cohesive features.",
+      7: "Speaks at length without noticeable effort. May demonstrate language-related hesitation or repetition.",
+      6: "Is willing to speak at length but may lose coherence at times. Uses a range of connectives but not always appropriately.",
+      5: "Usually maintains flow but uses repetition, self-correction, or slow speech. May over-use certain connectives.",
+      4: "Cannot respond without noticeable pauses. Speech is slow and fragmented. Simple connectives used."
+    };
+    
+    return descriptions[score] || "Fluency needs improvement. Practice speaking at length on various topics.";
+  }
+  
+  function getLexicalDescription(score) {
+    const descriptions = {
+      9: "Uses vocabulary with full flexibility and precision. Natural and sophisticated control of lexical features.",
+      8: "Uses a wide vocabulary resource readily and flexibly. Effective use of uncommon lexical items.",
+      7: "Uses vocabulary resource flexibly to discuss a variety of topics. Some less common and idiomatic vocabulary.",
+      6: "Has a wide enough vocabulary to discuss topics at length. Attempts to use less common vocabulary.",
+      5: "Manages to talk about familiar topics but uses vocabulary with limited flexibility.",
+      4: "Able to talk about familiar topics but vocabulary is basic and insufficient for less familiar topics."
+    };
+    
+    return descriptions[score] || "Expand your vocabulary. Learn and practice using more advanced and topic-specific words.";
+  }
+  
+  function getGrammarDescription(score) {
+    const descriptions = {
+      9: "Uses a full range of structures naturally and appropriately. Consistently accurate grammar with only rare slips.",
+      8: "Uses a wide range of structures flexibly. Majority of sentences are error-free.",
+      7: "Uses a mix of simple and complex structures with some flexibility. Frequently produces error-free sentences.",
+      6: "Uses a mix of simple and complex structures but with limited flexibility. May make frequent errors with complex structures.",
+      5: "Produces basic sentence forms with reasonable accuracy. Limited range of complex structures with errors.",
+      4: "Produces basic sentence forms only. Subordinate structures are rare and errors are frequent."
+    };
+    
+    return descriptions[score] || "Practice using a variety of sentence structures, including complex sentences with appropriate grammar.";
+  }
+  
+  function getPronunciationDescription(score) {
+    const descriptions = {
+      9: "Uses a full range of pronunciation features with precision and subtlety. Sustains flexible use throughout.",
+      8: "Uses a wide range of pronunciation features. Is easy to understand throughout; L1 accent has minimal effect.",
+      7: "Shows all the positive features of band 6 and some of band 8. Can generally be understood throughout.",
+      6: "Uses a range of pronunciation features with mixed control. Can generally be understood despite some mispronunciations.",
+      5: "Basic pronunciation features are used but with limited control. Mispronunciations are frequent and cause some difficulty.",
+      4: "Pronunciation problems cause strain for the listener. Limited range of pronunciation features."
+    };
+    
+    return descriptions[score] || "Focus on clear pronunciation, stress, and intonation patterns. Record yourself and compare to native speakers.";
+  }
+  
+  // Display results
+  function displayResults(scores) {
+    bandScore.textContent = scores.overall;
+    fcScore.textContent = scores.fc;
+    lrScore.textContent = scores.lr;
+    graScore.textContent = scores.gra;
+    prScore.textContent = scores.pr;
+    
+    fcDesc.textContent = scores.descriptions.fc;
+    lrDesc.textContent = scores.descriptions.lr;
+    graDesc.textContent = scores.descriptions.gra;
+    prDesc.textContent = scores.descriptions.pr;
+    
+    // Color code the band score
+    if (scores.overall >= 8) {
+      bandScore.style.color = 'var(--success)';
+    } else if (scores.overall >= 7) {
+      bandScore.style.color = 'var(--secondary)';
+    } else if (scores.overall >= 6) {
+      bandScore.style.color = 'var(--warning)';
+    } else {
+      bandScore.style.color = 'var(--danger)';
+    }
+  }
+  
+  // Format model answer with highlights
+  function formatModelAnswer(answer) {
+    // Highlight advanced vocabulary
+    let formatted = answer;
+    
+    advancedVocab.forEach(vocab => {
+      const regex = new RegExp(`\\b${vocab.word}\\b`, 'gi');
+      formatted = formatted.replace(regex, `<span class="highlight">${vocab.word}</span>`);
+    });
+    
+    // Add paragraph breaks
+    formatted = formatted.replace(/\. /g, '.</p><p>');
+    
+    return `<p>${formatted}</p>`;
+  }
+  
+  // Generate vocabulary suggestions based on user's text
+  function generateVocabularySuggestions(text) {
+    // Clear previous suggestions
+    vocabList.innerHTML = '';
+    
+    // Get user's words
+    const userWords = text.toLowerCase().split(/\s+/).map(w => w.replace(/[^a-z]/g, ''));
+    
+    // Find advanced words not used by the user
+    const unusedAdvancedWords = advancedVocab.filter(vocab => 
+      !userWords.includes(vocab.word.toLowerCase())
+    );
+    
+    // Shuffle and pick 6 random suggestions
+    const shuffled = [...unusedAdvancedWords].sort(() => 0.5 - Math.random()).slice(0, 6);
+    
+    // Add to DOM
+    shuffled.forEach(vocab => {
+      const div = document.createElement('div');
+      div.className = 'vocab-item';
+      div.innerHTML = `<strong>${vocab.word}</strong>: ${vocab.meaning}`;
+      vocabList.appendChild(div);
+    });
+  }
+  
+  // Text-to-speech function
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.9; // Slightly slower for clarity
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      utterance.lang = 'en-US';
+      
+      // Cancel any ongoing speech
+      speechSynthesis.cancel();
+      
+      // Speak the text
+      speechSynthesis.speak(utterance);
+    }
+  }
+  
+  // Speak the model answer
+  function speakModelAnswer() {
+    speakText(cueCards[currentCueIndex].modelAnswer);
+  }
+  
+  // Initialize the app
+  init();
+});
+</script>
+</body>
+</html>
